@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DBConnector {
     private static final String url = "jdbc:mysql://localhost:3306/frdb";
     private static final String user = "root";
-    private static final String password = "123456789";
+    private static final String password = System.getenv("DB_PASSWORD");
 
     public static Connection gConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
