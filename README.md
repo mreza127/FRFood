@@ -1,113 +1,39 @@
-# FRFood 🍔
+# FRFood
 
-FRFood is a food ordering and delivery platform built entirely in **plain Java** — a custom HTTP backend (no frameworks, just `com.sun.net.httpserver`) paired with a **JavaFX (FXML)** desktop client. It supports four roles — **buyers**, **sellers (restaurant owners)**, **couriers**, and **admins** — covering the full flow from browsing restaurants to ordering, paying, and delivering food.
+A food ordering and delivery platform in plain Java: a custom HTTP backend (`com.sun.net.httpserver`, no web framework) and a JavaFX desktop client.
 
-## ✨ Features
+## Features
+- Four roles: buyer, seller, courier and admin
+- Registration and login with JWT and bcrypt password hashing
+- Restaurant and menu management
+- Cart, orders, order history, wallet and transactions
+- Coupons, ratings and favorites
+- Admin panel for users, transactions and coupons
 
-- **Authentication** — register, login, logout, and profile management, secured with JWT and bcrypt-hashed passwords
-- **Restaurants & Menus** — create and manage restaurants, add/update food items and menus
-- **Ordering** — browse vendors, build a cart, place orders, and track order history
-- **Payments & Wallet** — online payments, in-app wallet top-up, and transaction history
-- **Coupons** — create and redeem discount coupons
-- **Ratings & Favorites** — rate food/restaurants and save favorites
-- **Delivery** — couriers can view available deliveries and accept orders
-- **Admin panel** — manage users, transactions, and coupons across the platform
+## Tech Stack
+Java 17 · JavaFX 20 · MySQL (JDBC) · Jackson · JJWT · jBCrypt · Maven
 
-## 🛠 Tech Stack
+## Structure
+- `backEnd/`: HTTP handlers, DAO layer, entities, utilities, SQL schema
+- `frontEnd/`: FXML views, controllers, HTTP client helpers
 
-**Backend**
-- Java 17, built on the JDK's built-in `HttpServer` (no web framework)
-- MySQL (via `mysql-connector-java`), with SQLite driver also available
-- Jackson for JSON serialization
-- JJWT for authentication tokens
-- jBCrypt for password hashing
-- Maven for build/dependency management
-
-**Frontend**
-- Java 17 + JavaFX 20 (FXML views + ControlsFX components)
-- Communicates with the backend over HTTP, using Jackson for JSON
-
-## 📁 Project Structure
-
-```
-FRFood/
-├── backEnd/
-│   └── src/main/java/org/FRFood/
-│       ├── HTTPHandler/   # HTTP endpoint handlers (Auth, Restaurant, Order, Admin, Courier, Buyer)
-│       ├── DAO/           # Data access layer (JDBC)
-│       ├── entity/        # Domain models (User, Order, Food, Restaurant, ...)
-│       ├── util/          # JWT, validation, DB connection, error/JSON helpers
-│       └── Main.java      # Server entry point
-│   └── src/main/resources/
-│       └── frdb.sql       # MySQL schema
-└── frontEnd/
-    └── src/main/java/org/FRFood/frontEnd/
-        ├── controller/    # FXML controllers
-        ├── entity/        # Client-side models
-        ├── Util/          # Session management, HTTP client helpers
-        └── App.java       # JavaFX entry point
-    └── src/main/resources/frontEnd/
-        └── *.fxml         # UI screens (login, home, cart, panel, ...)
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-- JDK 17+
-- Maven
-- MySQL Server
-
-### 1. Set up the database
-Create a MySQL database and load the provided schema:
+## Getting Started
+Requires JDK 17+, Maven and MySQL.
 
 ```bash
 mysql -u root -p -e "CREATE DATABASE frdb"
 mysql -u root -p frdb < backEnd/src/main/resources/frdb.sql
+
+export DB_PASSWORD=your_mysql_password
+export JWT_SECRET=a_random_string_of_at_least_32_characters
+
+cd backEnd && mvn compile exec:java     # http://localhost:8080
+cd frontEnd && mvn javafx:run           # in a second terminal
 ```
 
-Then update the credentials in `backEnd/src/main/java/org/FRFood/util/DBConnector.java` to match your local MySQL setup:
+The database user is `root` (see `DBConnector.java`).
 
-```java
-private static final String url = "jdbc:mysql://localhost:3306/frdb";
-private static final String user = "root";
-private static final String password = "your_password";
-```
-
-### 2. Run the backend
-
-```bash
-cd backEnd
-mvn compile exec:java
-```
-
-The server starts on **`http://localhost:8080`**.
-
-### 3. Run the frontend
-
-```bash
-cd frontEnd
-mvn javafx:run
-```
-
-This launches the JavaFX desktop client, which talks to the backend over HTTP.
-
-## 🔌 API Overview
-
-| Base Path | Handles |
-|---|---|
-| `/auth` | Register, login, logout, profile |
-| `/restaurants` | Restaurant creation & management |
-| `/wallet`, `/payment`, `/transactions` | Wallet top-up, payments, transaction history |
-| `/admin` | Users, transactions, coupons (admin only) |
-| `/deliveries` | Courier order pickup & delivery |
-| `/vendors`, `/items`, `/coupons`, `/ratings`, `/favorites`, `/top` | Browsing, ordering, coupons, ratings, favorites, top lists |
-
-## 🗺 Roadmap / Ideas
-
-- [ ] Containerize with Docker Compose (app + MySQL)
-- [ ] Add automated tests
-- [ ] Move to a proper web frontend / mobile client
-
-## 📄 License
-
-No license specified yet — consider adding one (e.g. MIT) if you want others to reuse this code.
+## Team
+Two-person course project.
+- **Mohammadreza Razavian** ([@mreza127](https://github.com/mreza127)): mainly backend (DAO layer, HTTP handlers, utilities, coupons, ratings)
+- **Mobin Foroghi**: mainly the JavaFX client, plus parts of the DAO layer and admin queries
